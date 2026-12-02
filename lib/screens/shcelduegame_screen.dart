@@ -241,6 +241,7 @@ class ShcelduegameScreen extends StatelessWidget {
                   onTap: () async {
                           try {
   final info = await repository.GetUserInfo(1);
+  print("Ответ: ${info.username}");
 } on DioException catch (e) {
   print('Тип ошибки: ${e.type}');
   print('Сообщение: ${e.message}');
