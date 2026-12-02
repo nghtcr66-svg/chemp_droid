@@ -240,11 +240,16 @@ class ShcelduegameScreen extends StatelessWidget {
                   text: "Publish",
                   onTap: () async {
                           try {
-                            final user = await repository.GetUserInfo(1);
-                            debugPrint(jsonEncode(user.toJson()));
-                          } on DioException catch (error) {
-                          debugPrint('HTTP ${error.response?.statusCode}');
-                        }
+  final info = await repository.GetUserInfo(1);
+} on DioException catch (e) {
+  print('Тип ошибки: ${e.type}');
+  print('Сообщение: ${e.message}');
+  print('Ошибка: ${e.error}');
+  print('Статус-код: ${e.response?.statusCode}');
+} catch (e) {
+  print('Другая ошибка: $e');
+}
+
                   }
               ),
 

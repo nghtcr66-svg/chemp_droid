@@ -14,5 +14,5 @@ class NetworkUserInfoRepository implements UserInfoRepository {
 
   @override
   Future<InfoModel> GetUserInfo(int id) =>
-    _api.getUserInfo(_token, id);
+    _api.getUserInfo("Bearer "+ _token, id);
 }
