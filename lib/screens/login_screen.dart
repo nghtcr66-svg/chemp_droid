@@ -67,9 +67,9 @@ class LoginScreen extends StatelessWidget{
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Align(
-              alignment: AlignmentGeometry.centerStart,
               child: Padding(
                 padding: EdgeInsetsGeometry.only(
                   top: 28.0,
@@ -79,7 +79,7 @@ class LoginScreen extends StatelessWidget{
             ),
             Padding(
               padding: EdgeInsetsGeometry.only(
-                right: 375-224-((375-263)/2)-11,
+                left:  52,
                 top: 36.0,
               ),
               child: Text(
@@ -90,7 +90,7 @@ class LoginScreen extends StatelessWidget{
             ),
             Padding(
               padding: EdgeInsetsGeometry.only(
-                left: (375-263)/10,
+                left: 52,
                 top: 36.0,
               ),
               child: Text(
@@ -100,9 +100,10 @@ class LoginScreen extends StatelessWidget{
               ),
             ),
             Padding(
-              padding: EdgeInsetsGeometry.symmetric(
-                  horizontal: (375-263)/2,
-                  vertical: 16
+              padding: EdgeInsetsGeometry.only(
+                  top: 50,
+                  left: 52,
+                  right: 60
               ),
               child: CustominputWidget(
                   text_hint: 'Email',
@@ -110,9 +111,10 @@ class LoginScreen extends StatelessWidget{
               ),
             ),
             Padding(
-                padding: EdgeInsetsGeometry.symmetric(
-                    horizontal: (375-263)/2,
-                    vertical: 16
+                padding: EdgeInsetsGeometry.only(
+                    top: 19,
+                    left: 52,
+                    right: 60
                 ),
                 child: CustominputWidget(
                     controller: TextEditingController(),
@@ -120,17 +122,20 @@ class LoginScreen extends StatelessWidget{
                     obscureText: true,
                 )
             ),
-            Padding(
-                padding: EdgeInsetsGeometry.only(
-                    left: 375-180-63
-                ),
-                child: InkWell(
-                  onTap: (){},
-                  child: Text(
-                      'Forgot Password?',
-                      style: AppTypography.NormalPoppins
+            Align(
+              alignment: AlignmentGeometry.centerEnd,
+              child: Padding(
+                  padding: EdgeInsetsGeometry.only(
+                      right: 60
                   ),
-                )
+                  child: InkWell(
+                    onTap: (){},
+                    child: Text(
+                        'Forgot Password?',
+                        style: AppTypography.NormalPoppins
+                    ),
+                  )
+              ),
             ),
             Padding(
               padding: EdgeInsetsGeometry.only(
@@ -138,7 +143,7 @@ class LoginScreen extends StatelessWidget{
                   right: 16,
                   top: 16
               ),
-              child: form_data.button_widget,
+              child: Center(child: form_data.button_widget),
             ),
             Padding(
               padding: EdgeInsetsGeometry.only(
@@ -146,79 +151,81 @@ class LoginScreen extends StatelessWidget{
                   right: 25,
                   top: 14
               ),
-              child: Text(
-                  'Connect With',
-                  textAlign: TextAlign.center,
-                  style: AppTypography.TittlePoppins
+              child: Center(
+                child: Text(
+                    'Connect With',
+                    textAlign: TextAlign.center,
+                    style: AppTypography.TittlePoppins
+                ),
               ),
             ),
+            // Padding(
+            //   padding: EdgeInsetsGeometry.symmetric(
+            //       horizontal: 140,
+            //       vertical: 13
+            //   ),
+            //   child: Center(
+            //     child: Row(
+            //       children: [
+            //         Connectwithwidget(
+            //             width: 35,
+            //             height: 34,
+            //             color: Colors.redAccent,
+            //             icon: Text(
+            //               'G+',
+            //               style: TextStyle(
+            //                   color: Colors.white
+            //               ),
+            //             ),
+            //             onTap: (){}
+            //         ),
+            //         Padding(padding: EdgeInsetsGeometry.symmetric(
+            //             horizontal: 10
+            //         )
+            //         ),
+            //         Connectwithwidget(
+            //             width: 35,
+            //             height: 34,
+            //             color: Color(0xFF2672CB),
+            //             icon: Text(
+            //               'f',
+            //               style: TextStyle(
+            //                   color: Colors.white
+            //               ),
+            //             ),
+            //             onTap: (){}
+            //         )
+            //       ],
+            //     ),
+            //   ),
+            // ),
             Padding(
-              padding: EdgeInsetsGeometry.symmetric(
-                  horizontal: 140,
-                  vertical: 13
+              padding: EdgeInsetsGeometry.only(
+                  top: 59
               ),
               child: Center(
-                child: Row(
-                  children: [
-                    Connectwithwidget(
-                        width: 35,
-                        height: 34,
-                        color: Colors.redAccent,
-                        icon: Text(
-                          'G+',
-                          style: TextStyle(
-                              color: Colors.white
-                          ),
-                        ),
-                        onTap: (){}
-                    ),
-                    Padding(padding: EdgeInsetsGeometry.symmetric(
-                        horizontal: 10
-                    )
-                    ),
-                    Connectwithwidget(
-                        width: 35,
-                        height: 34,
-                        color: Color(0xFF2672CB),
-                        icon: Text(
-                          'f',
-                          style: TextStyle(
-                              color: Colors.white
-                          ),
-                        ),
-                        onTap: (){}
-                    )
-                  ],
+                child: Text(
+                    'Dont Have an Account?',
+                    textAlign: TextAlign.center,
+                    style: AppTypography.MainPoppins
                 ),
               ),
             ),
             Padding(
               padding: EdgeInsetsGeometry.only(
-                  left: 25,
-                  right: 25,
-                  top: 10
-              ),
-              child: Text(
-                  'Dont Have an Account?',
-                  textAlign: TextAlign.center,
-                  style: AppTypography.MainPoppins
-              ),
-            ),
-            Padding(
-              padding: EdgeInsetsGeometry.only(
-                  left: 25,
-                  right: 25,
                   top: 17,
                   bottom: 20),
-              child: InkWell(
-                onTap: (){context.router.push(CreateAccountRoute());},
-                child: Text(
-                    'Create Account',
-                    textAlign: TextAlign.center,
-                    style: AppTypography.MainPoppins.copyWith(
-                        color: AppColors.Accent,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12)
+              child: Center(
+                child: InkWell(
+                  onTap: (){context.router.push(CreateAccountRoute());},
+                  child: Text(
+                      'Create Account',
+                      textAlign: TextAlign.center,
+                      style: AppTypography.MainPoppins.copyWith(
+                          color: AppColors.Accent,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12)
+                  ),
                 ),
               ),
             )
